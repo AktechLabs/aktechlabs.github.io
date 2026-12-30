@@ -11,7 +11,7 @@ enableRobotsTXT = true
   author = "Amit Kumar"
   location = "London, United Kingdom"
   copyrightStart = 2018
-  showWork = false
+  showWork = true
 
 [taxonomies]
   category = "categories"

@@ -120,6 +120,8 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); }
 .brand { transition: color 0.2s ease; }
 .brand:hover, .bar nav a:hover, .foot-links a:hover, .foot-social a:hover { color: var(--accent); }
 
+.nav-icon { margin-right: 6px; vertical-align: -1px; }
+
 .theme-toggle {
 	display: grid;
 	place-items: center;
@@ -352,7 +354,7 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); }
 	:root { --gutter: 20px; }
 	.bar { gap: 18px; padding-left: 16px; }
 	.bar nav { gap: 18px; }
-	.nav-extra { display: none; }
+	.nav-extra, .nav-icon { display: none; }
 	.services, .portfolio { padding-top: 80px; padding-bottom: 80px; }
 	.portfolio { padding-top: 0; }
 	.services h2, .portfolio h2 { margin-bottom: 32px; }

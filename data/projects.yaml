@@ -10,7 +10,7 @@ items:
     art: /images/home/hero-day.webp
     art_position: 50% 100%
   - title: Tmini
-    url: https://apps.apple.com/app/id6747725656
+    url: https://aktechlabs.com/tmini/
     blurb: Terminal & SSH client for iOS.
     image: /images/projects/tmini.webp
     figure: /images/projects/figures/tmini.webp
