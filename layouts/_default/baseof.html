@@ -30,7 +30,7 @@
 	{{ if and .IsHome site.Params.showWork }}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">{{ end }}
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.1/css/all.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="{{ "css/reset.css" | relURL }}">
-	<link rel="stylesheet" href="{{ "css/styles.css" | relURL }}">
+	<link rel="stylesheet" href="{{ "css/styles.css" | relURL }}?v={{ readFile "static/css/styles.css" | md5 }}">
 	{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">{{ end }}
 </head>
 <body>
