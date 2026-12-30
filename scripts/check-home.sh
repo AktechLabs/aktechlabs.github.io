@@ -18,8 +18,8 @@ check 'class="services"'
 check 'class="portfolio"'
 check 'class="about"'
 check 'class="contact"'
-# All 7 projects render from data
-for name in cirun Tmini meda ai-sandbox darby codecinema Gitspace; do
+# All 8 projects render from data
+for name in cirun dinery Tmini meda ai-sandbox darby codecinema Gitspace; do
   check "$name"
 done
 

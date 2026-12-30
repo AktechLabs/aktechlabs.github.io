@@ -9,6 +9,13 @@ items:
     logo: /images/projects/cirun-logo.svg
     art: /images/home/hero-day.webp
     art_position: 50% 100%
+  - title: dinery
+    url: https://dinery.aktech.app
+    blurb: Run coding agents safely on your own machines.
+    image: /images/projects/dinery.webp
+    logo: /images/projects/dinery-logo.svg
+    art: /images/home/lighthouse.webp
+    art_position: 50% 60%
   - title: Tmini
     url: https://aktechlabs.com/tmini/
     blurb: Terminal & SSH client for iOS.
