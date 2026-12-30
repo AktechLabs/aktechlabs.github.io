@@ -2,10 +2,10 @@
 	<div class="bar">
 		<a class="brand" href="{{ "/" | relURL }}" aria-label="Aktech Labs home"><span class="mark" aria-hidden="true"></span><span class="brand-name">Aktech&nbsp;Labs</span></a>
 		<nav aria-label="Main">
-			{{ if site.Params.showWork }}<a href="{{ "/" | relURL }}#work"><i class="fas fa-briefcase" aria-hidden="true"></i>Work</a>{{ end }}
-			<a{{ if site.Params.showWork }} class="nav-extra"{{ end }} href="{{ "/posts/" | relURL }}"><i class="fas fa-feather-alt" aria-hidden="true"></i>Writing</a>
-			<a class="nav-extra" href="{{ "/" | relURL }}#about"><i class="fas fa-info-circle" aria-hidden="true"></i>About</a>
-			<a href="{{ "/" | relURL }}#contact"><i class="fas fa-envelope" aria-hidden="true"></i>Contact</a>
+			<a href="{{ "/posts/" | relURL }}"><i class="fas fa-feather-alt" aria-hidden="true"></i>Writing</a>
+			{{ if site.Params.showWork }}<a href="{{ "/" | relURL }}#work">Work</a>{{ end }}
+			<a class="nav-extra" href="{{ "/" | relURL }}#about">About</a>
+			<a class="nav-contact" href="{{ "/" | relURL }}#contact">Contact</a>
 		</nav>
 		<button class="theme-toggle" type="button" aria-label="Switch between day and night">
 			<i class="fas fa-moon icon-dark" aria-hidden="true"></i>

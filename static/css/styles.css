@@ -371,6 +371,10 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); }
 	.nav-extra { display: none; }
 }
 
+@media (max-width: 440px) {
+	.nav-contact { display: none; }
+}
+
 @media (max-width: 380px) {
 	.bar { gap: 10px; }
 	.bar nav a { font-size: 14px; }
