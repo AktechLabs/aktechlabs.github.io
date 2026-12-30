@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "header.html" . }}
+<main class="page">
+	<article class="content">
+		<h1>Page not found</h1>
+		<p>There is nothing at this address. <a href="{{ "/" | relURL }}">Go to the homepage</a>.</p>
+	</article>
+</main>
+{{ partial "footer.html" . }}
+{{ end }}
