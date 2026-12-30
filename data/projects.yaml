@@ -38,7 +38,7 @@ items:
     figure: /images/projects/figures/darby.webp
     art: /images/home/hero-night.webp
     art_position: 0% 100%
-  - title: CodeCinema
+  - title: codecinema
     url: https://codecinema.io
     blurb: Renders animated code-typing sequences to MP4 or image exports.
     image: /images/projects/codecinema.webp

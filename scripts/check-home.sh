@@ -19,7 +19,7 @@ check 'class="portfolio"'
 check 'class="about"'
 check 'class="contact"'
 # All 7 projects render from data
-for name in cirun Tmini meda ai-sandbox darby CodeCinema Gitspace; do
+for name in cirun Tmini meda ai-sandbox darby codecinema Gitspace; do
   check "$name"
 done
 
