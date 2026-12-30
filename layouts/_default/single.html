@@ -1,6 +1,6 @@
 {{ define "main" }}
-<div class="page">
-	{{ partial "header.html" . }}
+{{ partial "header.html" . }}
+<main class="page">
 	<article class="content post">
 		<h1>{{ .Title }}</h1>
 		{{ if and (not .Date.IsZero) (eq .Section "posts") }}
@@ -16,6 +16,6 @@
 		</p>
 		{{ end }}
 	</article>
-	{{ partial "footer.html" . }}
-</div>
+</main>
+{{ partial "footer.html" . }}
 {{ end }}

@@ -10,7 +10,8 @@ fail=0
 check() { grep -q "$1" "$HTML" || { echo "MISSING: $1"; fail=1; }; }
 
 # Font + theme
-check "family=Onest"
+check "=sentient@"
+check "=switzer@"
 # Sections
 check 'class="hero"'
 check 'class="services"'

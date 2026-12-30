@@ -1,79 +1,66 @@
 {{ define "main" }}
+{{ partial "header.html" . }}
 <main class="home">
-	{{ partial "header.html" . }}
-
 	<section class="hero">
-		<h1>Solving problems, one at a time.</h1>
-		<p class="hero-sub">Aktech Labs is a London firm building software and its own products across Web, Machine Learning, and Big Data.</p>
-		{{ if site.Params.showWork }}<a class="hero-link" href="#work">See our work &rarr;</a>{{ end }}
+		<img class="hero-art day" src="{{ "images/home/hero-day.webp" | relURL }}" width="1536" height="1024" alt="Woodblock print of a small sailing boat crossing one long ocean swell" fetchpriority="high">
+		<img class="hero-art night" src="{{ "images/home/hero-night.webp" | relURL }}" width="1536" height="1024" alt="" fetchpriority="low">
+		<div class="hero-copy">
+			<h1>Solving problems,<br><strong>one at a time.</strong></h1>
+			<p>A London firm building software, and products of our own.</p>
+			<a class="button" href="#contact">Get in touch {{ partial "arrow.html" . }}</a>
+		</div>
 	</section>
 
 	<section class="services">
-		<div class="service">Web</div>
-		<div class="service">Machine Learning</div>
-		<div class="service">Big Data</div>
+		<h2>Different waters,<br><strong>same careful crossing.</strong></h2>
+		<div class="prints">
+			<article class="print on-dark">
+				<img src="{{ "images/home/web.webp" | relURL }}" width="1024" height="1536" loading="lazy" alt="Woodblock print of a harbour town at dusk, its houses and boats linked by bridges and ropes">
+				<div><h3>Web</h3><p>Connecting people to the things they need, day and night.</p></div>
+			</article>
+			<article class="print">
+				<img src="{{ "images/home/ml.webp" | relURL }}" width="1024" height="1536" loading="lazy" alt="Woodblock print of scattered seabirds gathering into one curved formation">
+				<div><h3>Machine Learning</h3><p>Finding the pattern in what first looks like noise.</p></div>
+			</article>
+			<article class="print">
+				<img src="{{ "images/home/data.webp" | relURL }}" width="1024" height="1536" loading="lazy" alt="Woodblock print of an immense shoal of fish flowing beneath a tiny boat">
+				<div><h3>Big Data</h3><p>Seeing the whole shoal, far below the surface.</p></div>
+			</article>
+		</div>
 	</section>
 
 	{{ if site.Params.showWork }}
 	<section class="portfolio" id="work">
-		{{ range .Site.Data.projects.items }}
-		<a class="project-card{{ if .light }} is-light{{ end }}" href="{{ .url }}" target="_blank" rel="noopener"{{ if not .image }} style="--card-accent: {{ .accent }}"{{ end }}>
-			<div class="project-visual{{ if .contain }} is-contain{{ end }}"{{ if .image }} style="background-image: url('{{ .image | relURL }}'){{ with .bg }};background-color:{{ . }}{{ end }}"{{ end }}></div>
-			<div class="project-body">
-				<h2>{{ .title }}</h2>
-				<p>{{ .blurb }}</p>
-			</div>
-		</a>
-		{{ end }}
+		<h2>Some of<br><strong>our projects.</strong></h2>
+		<div class="projects">
+			{{ range .Site.Data.projects.items }}
+			<a class="project" href="{{ .url }}" target="_blank" rel="noopener">
+				<div class="shot">
+					<img class="shot-art" src="{{ .art | relURL }}" style="object-position: {{ .art_position }}" loading="lazy" alt="">
+					<img class="shot-screen{{ if .float }} is-float{{ end }}" src="{{ .image | relURL }}" loading="lazy" alt="">
+				</div>
+				<div class="project-text">
+					<img class="{{ if .logo }}logo{{ else }}figure{{ end }}" src="{{ or .logo .figure | relURL }}" width="52" height="52" loading="lazy" alt="">
+					<div><h3>{{ .title }}</h3><p>{{ .blurb }}</p></div>
+				</div>
+			</a>
+			{{ end }}
+		</div>
 	</section>
 	{{ end }}
 
 	<section class="about" id="about">
-		<div class="about-inner">
-			<h2>About Aktech Labs</h2>
-			<p>Aktech Labs is a London firm. We take on hard engineering problems across Web, Machine Learning, and Big Data, and turn some of them into products of our own.</p>
-		</div>
+		<h2>About<br><strong>Aktech Labs</strong></h2>
+		<p>We take on hard engineering problems across Web, Machine Learning, and Big Data, and turn some of them into products of our own.</p>
 	</section>
 
 	<section class="contact" id="contact">
-		<div class="contact-inner">
-			<h2>Tell us what you're building.</h2>
-			<a class="contact-email" href="mailto:hello@aktechlabs.com">hello@aktechlabs.com</a>
+		<img src="{{ "images/home/lighthouse.webp" | relURL }}" width="1536" height="1024" loading="lazy" alt="Woodblock print of a lighthouse guiding a small boat into harbour at night">
+		<div>
+			<h2>Tell us what<br><strong>you’re building.</strong></h2>
+			<a class="button" href="mailto:hello@aktechlabs.com">hello@aktechlabs.com {{ partial "arrow.html" . }}</a>
 		</div>
 	</section>
-
-	<footer class="site-foot">
-		<div class="foot-inner">
-			<div class="foot-brand">
-				<div class="foot-logo">Aktech Labs</div>
-				<p>Solving problems, one at a time.</p>
-				<div class="foot-social">
-					<a target="_blank" rel="noopener" href="https://github.com/aktechlabs" aria-label="GitHub"><i class="fab fa-github"></i></a>
-					<a target="_blank" rel="noopener" href="https://www.linkedin.com/company/aktech-labs/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-					<a target="_blank" rel="noopener" href="https://x.com/aktechlabs/" aria-label="X"><svg class="x-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-				</div>
-			</div>
-			<nav class="foot-cols">
-				{{ if site.Params.showWork }}
-				<div class="foot-col">
-					<h3>Work</h3>
-					{{ range .Site.Data.projects.items }}
-					<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
-					{{ end }}
-				</div>
-				{{ end }}
-				<div class="foot-col">
-					<h3>Company</h3>
-					<a href="{{ "/posts/" | relURL }}">Writing</a>
-					<a href="#about">About</a>
-					<a href="#contact">Contact</a>
-				</div>
-			</nav>
-		</div>
-		<div class="foot-bar">
-			<span>&copy; {{ .Site.Params.copyrightStart }}-{{ now.Year }} Aktech Labs</span>
-			<span>{{ .Site.Params.location }}</span>
-		</div>
-	</footer>
 </main>
+{{ partial "footer.html" . }}
 {{ end }}

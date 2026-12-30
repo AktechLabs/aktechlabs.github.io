@@ -1,6 +1,6 @@
 {{ define "main" }}
-<div class="page">
-	{{ partial "header.html" . }}
+{{ partial "header.html" . }}
+<main class="page">
 	<article class="content">
 		<h1>{{ .Title }}</h1>
 		<ul class="term-list">
@@ -9,6 +9,6 @@
 			{{ end }}
 		</ul>
 	</article>
-	{{ partial "footer.html" . }}
-</div>
+</main>
+{{ partial "footer.html" . }}
 {{ end }}

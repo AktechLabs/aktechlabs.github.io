@@ -15,9 +15,19 @@
 	<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
 	<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 	<link rel="icon" href="{{ "favicon.ico" | relURL }}" type="image/png">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+	<link rel="apple-touch-icon" href="{{ "images/home/touch-icon.png" | relURL }}">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+	<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+	<meta property="og:url" content="{{ .Permalink }}">
+	<meta property="og:image" content="{{ "images/home/og.jpg" | absURL }}">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="preconnect" href="https://api.fontshare.com">
+	<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+	{{/* One request per family: Fontshare returns only the first when several are combined. */}}
+	<link href="https://api.fontshare.com/v2/css?f[]=sentient@400,700&display=swap" rel="stylesheet">
+	<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+	{{ if and .IsHome site.Params.showWork }}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">{{ end }}
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.1/css/all.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="{{ "css/reset.css" | relURL }}">
 	<link rel="stylesheet" href="{{ "css/styles.css" | relURL }}">
